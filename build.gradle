@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group 'org.example'
+version '1.0-SNAPSHOT'
+
+sourceCompatibility = 1.8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testCompile group: 'junit', name: 'junit', version: '4.12'
+
+    // https://mvnrepository.com/artifact/org.daisy.pipeline/clientlib-java
+    implementation group: 'org.daisy.pipeline', name: 'clientlib-java', version: '5.0.0'
+
+    // https://mvnrepository.com/artifact/org.daisy.pipeline/clientlib-java-httpclient
+    implementation group: 'org.daisy.pipeline', name: 'clientlib-java-httpclient', version: '2.1.1'
+
+    // https://mvnrepository.com/artifact/org.json/json
+    compile group: 'org.json', name: 'json', version: '20190722'
+    implementation 'org.jetbrains:annotations-java5:15.0'
+
+    // https://mvnrepository.com/artifact/commons-io/commons-io
+    compile group: 'commons-io', name: 'commons-io', version: '2.6'
+}
