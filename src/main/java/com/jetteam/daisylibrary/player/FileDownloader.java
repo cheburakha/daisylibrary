@@ -3,7 +3,7 @@ package com.jetteam.daisylibrary.player;
 
 import com.jetteam.daisylibrary.LoggerInterface;
 import com.jetteam.daisylibrary.daisyonline.SOAPPatterns;
-import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.io.FileUtils;
 
 import java.io.*;
 import java.net.URL;
@@ -75,7 +75,7 @@ public class FileDownloader implements Runnable {
 
     /***/
     public static String resolveFileName(String url) {
-        return FilenameUtils.getName(url);
+        return FileUtils.filename(url);
     }
 
     /***/

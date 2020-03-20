@@ -8,6 +8,8 @@ import org.apache.http.HttpRequest;
 import org.apache.http.HttpResponse;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPost;
+import org.apache.http.conn.scheme.Scheme;
+import org.apache.http.conn.ssl.SSLSocketFactory;
 import org.apache.http.cookie.Cookie;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.BasicCookieStore;
@@ -81,7 +83,7 @@ public class DaisyConnection {
     public void setLogger(LoggerInterface logger) { this.logger = logger; }
 
     /***/
-    private boolean isConnected() { return this.isLogged && this.sessionId != -1; }
+    public boolean isConnected() { return this.isLogged && this.sessionId != -1; }
 
     /***/
     private boolean checkResponse(@Nullable String response) {
@@ -97,6 +99,7 @@ public class DaisyConnection {
         String response = null;
         HttpResponse execute = null;
         DefaultHttpClient defaultHttpClient = new DefaultHttpClient();
+        defaultHttpClient.getConnectionManager().getSchemeRegistry().register( new Scheme("https", SSLSocketFactory.getSocketFactory(), 443) );
         HttpParams params = defaultHttpClient.getParams();
         HttpConnectionParams.setConnectionTimeout(params, timeout);
         HttpConnectionParams.setSoTimeout(params, timeout);
