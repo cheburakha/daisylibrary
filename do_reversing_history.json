@@ -1,30 +1,52 @@
 {
 	"getRoot": {
 		"getQuestions": {
-			"questionID": "default",
-			"value": ""
+			"userResponses": {
+				"userResponse": {
+					"questionID": "default",
+					"value": ""
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"questions": {
 				"multipleChoiceQuestion": {
 					"id": "root",
-					"choices": [{"id": "search"}, {"id": "REF:issued"}, {"id": "newbyweek"}, {"id": "funds"}, {"id": "private"}]
+					"choices": [
+						{
+							"id": "search"
+						},
+						{
+							"id": "REF:issued"
+						},
+						{
+							"id": "newbyweek"
+						},
+						{
+							"id": "funds"
+						},
+						{
+							"id": "private"
+						}
+					]
 				}
 			}
 		}
 	},
-	
-	"getIssued": {
+	"getIssued__QUESTIONS": {
 		"getQuestions": {
-			"questionID": "root",
-			"value": "REF:issued"
+			"userResponses": {
+				"userResponse": {
+					"questionID": "root",
+					"value": "REF:issued"
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"contentListRef": "issued"
 		}
 	},
-	
-	"getIssued2": {
+	"getIssued__CONTENTLIST": {
 		"getContentList": {
 			"id": "issued",
 			"firstItem": 0,
@@ -36,66 +58,131 @@
 				"firstItem": "0",
 				"lastItem": "11",
 				"id": "issued",
-				"contentItems": [{"id": "b48211", "label": "somelabel"}, {"id": "b61860", "label": "somelabel2"}]
+				"contentItems": [
+					{
+						"id": "b48211",
+						"label": "somelabel"
+					},
+					{
+						"id": "b61860",
+						"label": "somelabel2"
+					}
+				]
 			}
 		}
 	},
-	
 	"getBack": {
 		"getQuestions": {
-			"questionID": "back",
-			"value": ""
+			"userResponses": {
+				"userResponse": {
+					"questionID": "back",
+					"value": ""
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"questions": {
 				"multipleChoiceQuestion": {
 					"id": "root",
-					"choices": [{"id": "search"}, {"id": "REF:issued"}, {"id": "newbyweek"}, {"id": "funds"}, {"id": "private"}]
+					"choices": [
+						{
+							"id": "search"
+						},
+						{
+							"id": "REF:issued"
+						},
+						{
+							"id": "newbyweek"
+						},
+						{
+							"id": "funds"
+						},
+						{
+							"id": "private"
+						}
+					]
 				}
 			}
 		}
 	},
-
 	"getFunds": {
 		"getQuestions": {
-			"questionID": "root",
-			"value": "funds"
+			"userResponses": {
+				"userResponse": {
+					"questionID": "root",
+					"value": "funds"
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"questions": {
 				"multipleChoiceQuestion": {
 					"id": "THIS.FUNDS",
-					"choices": [{"id": "popular"}, {"id": "genres"}, {"id": "magazines"}, {"id": "radioarchive"}, {"id": "telearchive"}, {"id": "alphabetical"}]
+					"choices": [
+						{
+							"id": "popular"
+						},
+						{
+							"id": "genres"
+						},
+						{
+							"id": "magazines"
+						},
+						{
+							"id": "radioarchive"
+						},
+						{
+							"id": "telearchive"
+						},
+						{
+							"id": "alphabetical"
+						}
+					]
 				}
 			}
 		}
 	},
-
 	"getFundsPopular": {
 		"getQuestions": {
-			"questionID": "THIS.funds",
-			"value": "popular"
+			"userResponses": {
+				"userResponse": {
+					"questionID": "THIS.funds",
+					"value": "popular"
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"questions": {
 				"multipleChoiceQuestion": {
 					"id": "THIS.popular",
-					"choices": [{"id": "REF:LIBRARY.popularBooks"}, {"id": "LIBRARY.popularAuthors"}, {"id": "LIBRARY.popularDictors"}]
+					"choices": [
+						{
+							"id": "REF:LIBRARY.popularBooks"
+						},
+						{
+							"id": "LIBRARY.popularAuthors"
+						},
+						{
+							"id": "LIBRARY.popularDictors"
+						}
+					]
 				}
 			}
 		}
 	},
-
 	"getFundsPopularBooks": {
 		"getQuestions": {
-			"questionID": "THIS.popular",
-			"value": "REF:LIBRARY.popularBooks"
+			"userResponses": {
+				"userResponse": {
+					"questionID": "THIS.popular",
+					"value": "REF:LIBRARY.popularBooks"
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"contentListRef": "LIBRARY.popularBooks"
 		}
 	},
-
 	"getPopularBooks": {
 		"getContentList": {
 			"id": "LIBRARY.popularBooks",
@@ -108,36 +195,70 @@
 				"firstItem": "0",
 				"lastItem": "100",
 				"id": "LIBRARY.popularBooks",
-				"contentItems": [{"id": "b19699", "label": "somelabel"}, {"id": "b21482", "label": "somelabel2"}]
+				"contentItems": [
+					{
+						"id": "b19699",
+						"label": "somelabel"
+					},
+					{
+						"id": "b21482",
+						"label": "somelabel2"
+					}
+				]
 			}
 		}
 	},
-
 	"getBack2": {
 		"getQuestions": {
-			"questionID": "back",
-			"value": ""
+			"userResponses": {
+				"userResponse": {
+					"questionID": "back",
+					"value": ""
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"questions": {
 				"multipleChoiceQuestion": {
 					"id": "THIS.popular",
-					"choices": [{"id": "REF:LIBRARY.popularBooks"}, {"id": "LIBRARY.popularAuthors"}, {"id": "LIBRARY.popularDictors"}]
+					"choices": [
+						{
+							"id": "REF:LIBRARY.popularBooks"
+						},
+						{
+							"id": "LIBRARY.popularAuthors"
+						},
+						{
+							"id": "LIBRARY.popularDictors"
+						}
+					]
 				}
 			}
 		}
 	},
-
 	"getPopularDictors": {
 		"getQuestions": {
-			"questionID": "THIS.popular",
-			"value": "LIBRARY.popularDictors"
+			"userResponses": {
+				"userResponse": {
+					"questionID": "THIS.popular",
+					"value": "LIBRARY.popularDictors"
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"questions": {
 				"multipleChoiceQuestion": {
 					"id": "LIBRARY.popularDictors",
-					"choices": [{"id": "REF:LIBRARY.booksByDictor(36)", "label": "somelabel"}, {"id": "REF:LIBRARY.booksByDictor(67)", "label": "somelabel2"}]
+					"choices": [
+						{
+							"id": "REF:LIBRARY.booksByDictor(36)",
+							"label": "somelabel"
+						},
+						{
+							"id": "REF:LIBRARY.booksByDictor(67)",
+							"label": "somelabel2"
+						}
+					]
 				}
 			}
 		}
@@ -145,8 +266,12 @@
 
 	"getPopularByDictor__QUESTIONS": {
 		"getQuestions": {
-			"questionID": "LIBRARY.popularDictors",
-			"value": "REF:LIBRARY.booksByDictor(72)",
+			"userResponses": {
+				"userResponse": {
+					"questionID": "LIBRARY.popularDictors",
+					"value": "REF:LIBRARY.booksByDictor(72)"
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"questions": {
@@ -154,7 +279,6 @@
 			}
 		}
 	},
-
 	"getPopularByDictor__CONTENTLIST": {
 		"getContentList": {
 			"id": "LIBRARY.booksByDictor(72)",
@@ -167,41 +291,74 @@
 				"firstItem": "0",
 				"lastItem": "840",
 				"id": "LIBRARY.booksByDictor(72)",
-				"contentItems": [{"id": "b60304", "label": "somelabel"}, {"id": "b44238", "label": "somelabel2"}]
+				"contentItems": [
+					{
+						"id": "b60304",
+						"label": "somelabel"
+					},
+					{
+						"id": "b44238",
+						"label": "somelabel2"
+					}
+				]
 			}
 		}
 	},
-
 	"getBack3": {
 		"getQuestions": {
-			"questionID": "back",
-			"value": ""
+			"userResponses": {
+				"userResponse": {
+					"questionID": "back",
+					"value": ""
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"questions": {
 				"multipleChoiceQuestion": {
 					"id": "LIBRARY.popularDictors",
-					"choices": [{"id": "REF:LIBRARY.booksByDictor(36)", "label": "somelabel"}, {"id": "REF:LIBRARY.booksByDictor(67)", "label": "somelabel2"}]
+					"choices": [
+						{
+							"id": "REF:LIBRARY.booksByDictor(36)",
+							"label": "somelabel"
+						},
+						{
+							"id": "REF:LIBRARY.booksByDictor(67)",
+							"label": "somelabel2"
+						}
+					]
 				}
 			}
 		}
 	},
-
 	"getBack4": {
 		"getQuestions": {
-			"questionID": "back",
-			"value": ""
+			"userResponses": {
+				"userResponse": {
+					"questionID": "back",
+					"value": ""
+				}
+			}
 		},
 		"getQuestionsResponse": {
 			"questions": {
 				"multipleChoiceQuestion": {
 					"id": "THIS.popular",
-					"choices": [{"id": "REF:LIBRARY.popularBooks"}, {"id": "LIBRARY.popularAuthors"}, {"id": "LIBRARY.popularDictors"}]
+					"choices": [
+						{
+							"id": "REF:LIBRARY.popularBooks"
+						},
+						{
+							"id": "LIBRARY.popularAuthors"
+						},
+						{
+							"id": "LIBRARY.popularDictors"
+						}
+					]
 				}
 			}
 		}
 	},
-
 	"getPopularAuthors": {
 		"getQuestions": {
 			"userResponses": {
@@ -215,12 +372,66 @@
 			"questions": {
 				"multipleChoiceQuestion": {
 					"id": "LIBRARY.popularAuthors",
-					"choices": [{"id": "REF:LIBRARY.booksByAuthor(64)", "label": "somelabel"}, {"id": "REF:LIBRARY.booksByAuthor(982)", "label": "somelabel2"}, {"id": "REF:LIBRARY.booksByAuthor(172)", "label": "somelabel3"}]
+					"choices": [
+						{
+							"id": "REF:LIBRARY.booksByAuthor(64)",
+							"label": "somelabel"
+						},
+						{
+							"id": "REF:LIBRARY.booksByAuthor(982)",
+							"label": "somelabel2"
+						},
+						{
+							"id": "REF:LIBRARY.booksByAuthor(172)",
+							"label": "somelabel3"
+						}
+					]
 				}
 			}
 		}
 	},
 
-	""
+	"search__QUESTIONS":{
+		"getQuestions": {
+			"userResponses":{
+				"userResponse": {
+					"questionID": "searchrequest",
+					"value": "Бушков"
+				}
+			}
+		},
+		"getQuestionsResponse": {
+			"questions": {
+				"contentListRef": "LIBRARY.booksBySearch(1339445)"
+			}
+		}
+	},
 
+	"search__CONTENTLIST": {
+		"getContentList": {
+			"id": "LIBRARY.booksBySearch(1339446)",
+			"firstItem": 0,
+			"lastItem": -1
+		},
+		"getContentListResponse": {
+			"contentList": {
+				"totalItems": "99",
+				"firstItem": "0",
+				"lastItem": "99",
+				"id": "LIBRARY.booksBySearch(1339446)",
+				"contentItems": [
+					{
+						"id": "b19697",
+						"label": "somelabel"
+					},
+					{
+						"id": "b65677",
+						"label": "somelabel2"
+					}
+				]
+			}
+		}
+	},
+
+	"booksByIDs": {}
 }

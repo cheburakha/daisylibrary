@@ -99,7 +99,13 @@ public class DaisyConnection {
         String response = null;
         HttpResponse execute = null;
         DefaultHttpClient defaultHttpClient = new DefaultHttpClient();
-        defaultHttpClient.getConnectionManager().getSchemeRegistry().register( new Scheme("https", SSLSocketFactory.getSocketFactory(), 443) );
+
+        // defaultHttpClient.getConnectionManager().getSchemeRegistry().register( new Scheme("https", SSLSocketFactory.getSocketFactory(), 443) );
+        SSLSocketFactory socketFactory = SSLSocketFactory.getSocketFactory();
+        socketFactory.setHostnameVerifier(new CustomHostnameVerifier());
+        Scheme scheme = (new Scheme("https", socketFactory, 443));
+        defaultHttpClient.getConnectionManager().getSchemeRegistry().register(scheme);
+
         HttpParams params = defaultHttpClient.getParams();
         HttpConnectionParams.setConnectionTimeout(params, timeout);
         HttpConnectionParams.setSoTimeout(params, timeout);
@@ -421,7 +427,8 @@ public class DaisyConnection {
     }
 
     /***/
-    public void search() {
+    public void search(String searchRequest) {
+        logger.infoLog("SearchRequest: " + searchRequest);
     }
 
     /***/
