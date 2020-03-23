@@ -36,6 +36,9 @@ import java.util.regex.Matcher;
 
 /***/
 public class DaisyConnection {
+    /***/
+    public enum STATE { DISCONNECTED, CONNECTING, REJECTED, CONNECTED, };
+
     /* Constants */
     private final int timeout = 15000;
 
@@ -44,6 +47,7 @@ public class DaisyConnection {
     private String manufacturer = "samsung", model = "SM-G9700",
             release = "10", serial = "null", version = "0.3.5";
     private long sessionId = -1;
+    private STATE state = STATE.DISCONNECTED;
     private boolean // Flags
             isLogged = false,
             isDismissed = false,
@@ -81,6 +85,8 @@ public class DaisyConnection {
 
     public LoggerInterface getLogger() { return logger; }
     public void setLogger(LoggerInterface logger) { this.logger = logger; }
+
+    public STATE getState() { return state; }
 
     /***/
     public boolean isConnected() { return this.isLogged && this.sessionId != -1; }
@@ -166,13 +172,13 @@ public class DaisyConnection {
             if (response == null) {
                 logger.failLog("logOn, error: response is null");
             } else if ( response.contains("<ns1:logOnResult>false</ns1:logOnResult>") ) {
-                this.isDismissed = true;
-                logger.failLog("logOn, error: dismissed");
+                this.state = STATE.REJECTED;
+                logger.failLog("logOn, error: rejected");
             } else {
                 if ( doRequest("getServiceAttributes", SOAPRequests.getServiceAttributes) != null ) {
                      if ( doRequest("setReadingSystemAttributes", String.format(SOAPRequests.setReadingSystemAttributes, manufacturer, model, serial, version, release)) != null ) {
                          this.isLogged = true;
-                         this.isDismissed = false;
+                         this.state = STATE.CONNECTED;
                          this.sessionId = this.extractSessionId();
                          logger.infoLog("logOn, success, id is: " + sessionId);
                      }
@@ -189,11 +195,13 @@ public class DaisyConnection {
         if ( this.isLogged ) {
             String response = doRequest("logOff", SOAPRequests.logOff);
             this.isLogged = false;
+            this.sessionId = -1;
+            this.state = STATE.DISCONNECTED;
             if ( this.checkResponse(response) && response.contains("<ns1:logOffResult>true</ns1:logOffResult>") ) {
-                logger.infoLog("logOff success");
+                logger.infoLog("logOff, success");
             }
         } else {
-            logger.infoLog("logOff already logged off");
+            logger.infoLog("logOff, already logged off");
         }
         return this.isLogged;
     }
@@ -427,8 +435,22 @@ public class DaisyConnection {
     }
 
     /***/
-    public void search(String searchRequest) {
-        logger.infoLog("SearchRequest: " + searchRequest);
+    public ContentList search(String requestString) {
+        ContentList list = null;
+        logger.infoLog("search, requestString: " + requestString);
+        if ( this.isConnected() ) {
+            String response = doRequest("searchRequest", String.format(SOAPRequests.getContentListQuestion, "searchrequest", requestString));
+            logger.infoLog("search, response: " + response);
+
+            if ( this.checkResponse(response) ) {
+                String question = this.parseQuestion(response);
+                if (question != null) list = this.getSectionInfoById(question);
+                else list = this.parseContentList(response);
+            }
+        } else {
+            logger.infoLog("search, not logged");
+        }
+        return list;
     }
 
     /***/
