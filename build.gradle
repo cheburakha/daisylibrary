@@ -9,6 +9,7 @@ repositories {
 }
 
 dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
     testImplementation group: 'junit', name: 'junit', version: '4.13'
 
     // https://mvnrepository.com/artifact/org.daisy.pipeline/clientlib-java

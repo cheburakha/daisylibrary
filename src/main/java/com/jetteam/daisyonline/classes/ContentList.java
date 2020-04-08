@@ -1,4 +1,4 @@
-package com.jetteam.daisylibrary.daisyonline.classes;
+package com.jetteam.daisyonline.classes;
 
 
 import java.util.ArrayList;
@@ -28,4 +28,9 @@ public class ContentList {
 
     public ArrayList<ContentItem> getItems() { return items; }
     public void setItems(ArrayList<ContentItem> items) { this.items = items; }
+
+    @Override
+    public String toString() {
+        return this.getClass().getSimpleName() + ", label: " + this.label + ", id: " + this.id;
+    }
 }

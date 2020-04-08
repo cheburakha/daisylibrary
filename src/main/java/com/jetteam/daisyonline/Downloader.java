@@ -1,27 +1,16 @@
-package com.jetteam.daisylibrary.player;
+package com.jetteam.daisyonline;
 
-
-import com.jetteam.daisylibrary.LoggerInterface;
-import com.jetteam.daisylibrary.daisyonline.SOAPPatterns;
-import org.apache.commons.io.FileUtils;
 
 import java.io.*;
+import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.regex.Matcher;
 
 
 /***/
-public class FileDownloader implements Runnable {
+public class Downloader {
     /* Variables */
     private String assetsPath;
     private LoggerInterface logger;
-
-    /***/
-    public FileDownloader() {
-    }
-
-    @Override
-    public void run() {}
 
     public String getAssetsPath() { return assetsPath; }
     public void setAssetsPath(String assetsPath) { this.assetsPath = assetsPath; }
@@ -49,13 +38,11 @@ public class FileDownloader implements Runnable {
     }
 
     /***/
-    public File resolveBookFolder(File assetsFolder, String url) {
-        Matcher folderMatcher = SOAPPatterns.BOOKFOLDER.matcher(url);
-        if ( assetsFolder != null && folderMatcher.find() ) {
-            String folderName = folderMatcher.group(1);
-            String booksFolderName = folderMatcher.group(2);
-            logger.infoLog("got resolved folders: " + folderName + " / " + booksFolderName);
-            File bookDir = new File(assetsFolder, folderName);
+    public File resolveBookFolder(File assetsFolder, String url) throws MalformedURLException {
+        if ( assetsFolder != null ) {
+            File f = new File( new URL(url).getPath() );
+            File bookDir = new File( assetsFolder, f.getParent() );
+            logger.infoLog("got resolved folders: " + bookDir.getAbsolutePath());
             if ( !bookDir.exists() ) {
                 if ( !bookDir.mkdirs() ) {
                     logger.failLog("resolveBookFolder, error creating book path");
@@ -74,12 +61,12 @@ public class FileDownloader implements Runnable {
     }
 
     /***/
-    public static String resolveFileName(String url) {
-        return FileUtils.filename(url);
+    public static String resolveFileName(String url) throws MalformedURLException {
+        return new File( new URL(url).getPath() ).getName();
     }
 
     /***/
-    public File resolveMediaFile(String url) {
+    public File resolveMediaFile(String url) throws MalformedURLException {
         File assetsFolder = resolveAssetsFolder();
         File bookFolder = resolveBookFolder(assetsFolder, url);
         String fileName = resolveFileName(url);
@@ -87,12 +74,12 @@ public class FileDownloader implements Runnable {
         if ( assetsFolder == null ) logger.failLog("resolveMediaFile, assets folder is null");
         else if ( bookFolder == null ) logger.failLog("resolveMediaFile, book folder is null");
         else if ( fileName == null || fileName.length() == 0 ) logger.failLog("resolveMediaFile, fileName is null");
-        else mediaFile = new File(bookFolder, resolveFileName(url));
+        else mediaFile = new File(bookFolder, fileName);
         return mediaFile;
     }
 
     /***/
-    public File downloadFile(String url, String destPath) {
+    public File download(String url, String destPath) {
         FileOutputStream fos = null;
         BufferedInputStream in = null;
         File downloaded = null;
@@ -115,6 +102,31 @@ public class FileDownloader implements Runnable {
             }
             if (in != null) try { in.close(); } catch (IOException ine) {
                 ine.printStackTrace();
+            }
+        }
+        return downloaded;
+    }
+
+    /***/
+    public File downloadFile(String url) {
+        File downloaded = null;
+        if (url != null && url.length() > 0) {
+            try {
+                File destFile = this.resolveMediaFile(url);
+                if (destFile != null) {
+                    if (!destFile.exists()) {
+                        logger.infoLog( String.format("loading \"%s\"", url) );
+                        downloaded = this.download(url, destFile.getAbsolutePath());
+                    } else {
+                        logger.infoLog( String.format("file \"%s\" already exists", destFile.getAbsolutePath()) );
+                        downloaded = destFile;
+                    }
+                } else {
+                    logger.failLog( String.format("cannot resolve path from url \"%s\"", url) );
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                logger.failLog( String.format("error loading \"%s\"", url) );
             }
         }
         return downloaded;
