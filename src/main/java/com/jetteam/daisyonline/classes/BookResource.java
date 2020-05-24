@@ -3,26 +3,27 @@ package com.jetteam.daisyonline.classes;
 
 /***/
 public class BookResource {
-    /* Constants */
-    public static final String LGK = ".lgk", LKF = ".lkf", MP3 = ".mp3";
-    public enum TYPE { PLAYLIST, ENCRYPTEDFILE, FILE, };
-
     /* Variables */
     private String url;
     private String mimeType;
     private Long size;
     private String localURI;
+    private int index = -1;
 
     /***/
-    public BookResource(String url, String mimeType, Long size, String localURI) {
+    public BookResource(String url, String mimeType, Long size, String localURI, int index) {
         this.url = url;
         this.mimeType = mimeType;
         this.size = size;
         this.localURI = localURI;
+        this.index = index;
     }
 
     public String getUrl() { return url; }
     public void setUrl(String url) { this.url = url; }
+
+    public int getIndex() { return index; }
+    public void setIndex(int index) { this.index = index; }
 
     @Override
     public String toString() {
