@@ -69,7 +69,7 @@ public class Downloader {
             }
             return bookDir;
         } else {
-            logger.failLog("resolveBookFolder, blank assets / url");
+            logger.failLog("resolveBookFolder, blank assets or url");
             return null;
         }
     }
