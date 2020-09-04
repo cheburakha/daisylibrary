@@ -25,12 +25,16 @@ public class Downloader {
     /* Variables */
     private String assetsPath;
     private LoggerInterface logger;
+    private boolean isRunning;
 
     public String getAssetsPath() { return assetsPath; }
     public void setAssetsPath(String assetsPath) { this.assetsPath = assetsPath; }
 
     public LoggerInterface getLogger() { return logger; }
     public void setLogger(LoggerInterface logger) { this.logger = logger; }
+
+    public boolean getIsRunning() { return isRunning; }
+    public void setRunning(boolean isRunning) { this.isRunning = isRunning; }
 
     /***/
     public File resolveAssetsFolder() {
@@ -97,13 +101,17 @@ public class Downloader {
         FileOutputStream fos = null;
         BufferedInputStream in = null;
         File downloaded = null;
+        isRunning = true;
         try {
             logger.infoLog("download, starting from url: " + url);
             fos = new FileOutputStream(destPath);
             byte[] data = new byte[512];
             int count;
             in = new BufferedInputStream( new URL(url).openStream() );
-            while((count = in.read(data,0,512)) != -1) fos.write(data, 0, count);
+            while((count = in.read(data,0,512)) != -1) {
+                if (!isRunning) return null;
+                fos.write(data, 0, count);
+            }
             // Finished
             downloaded = new File(destPath);
             logger.infoLog("download, finished file: " + destPath);
@@ -131,6 +139,7 @@ public class Downloader {
                     if (!destFile.exists()) {
                         logger.infoLog( String.format("loading \"%s\"", url) );
                         downloaded = this.download(url, destFile.getAbsolutePath());
+                        if (downloaded == null) destFile.delete();
                     } else {
                         logger.infoLog( String.format("file \"%s\" already exists", destFile.getAbsolutePath()) );
                         downloaded = destFile;
