@@ -18,6 +18,7 @@ import java.util.Calendar;
 import java.util.Locale;
 import java.util.StringTokenizer;
 import java.util.TimeZone;
+import java.lang.*;
 
 
 /***/
@@ -25,16 +26,12 @@ public class Downloader {
     /* Variables */
     private String assetsPath;
     private LoggerInterface logger;
-    private boolean isRunning;
 
     public String getAssetsPath() { return assetsPath; }
     public void setAssetsPath(String assetsPath) { this.assetsPath = assetsPath; }
 
     public LoggerInterface getLogger() { return logger; }
     public void setLogger(LoggerInterface logger) { this.logger = logger; }
-
-    public boolean getIsRunning() { return isRunning; }
-    public void setRunning(boolean isRunning) { this.isRunning = isRunning; }
 
     /***/
     public File resolveAssetsFolder() {
@@ -101,7 +98,6 @@ public class Downloader {
         FileOutputStream fos = null;
         BufferedInputStream in = null;
         File downloaded = null;
-        isRunning = true;
         try {
             logger.infoLog("download, starting from url: " + url);
             fos = new FileOutputStream(destPath);
@@ -109,7 +105,7 @@ public class Downloader {
             int count;
             in = new BufferedInputStream( new URL(url).openStream() );
             while((count = in.read(data,0,512)) != -1) {
-                if (!isRunning) return null;
+                if (Thread.interrupted()) return null;
                 fos.write(data, 0, count);
             }
             // Finished
