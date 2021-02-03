@@ -25,6 +25,10 @@ public class BookResource {
     public int getIndex() { return index; }
     public void setIndex(int index) { this.index = index; }
 
+    public Long getSize() { return size; }
+
+    public String getLocalURI() { return localURI; }
+
     @Override
     public String toString() {
         return this.getClass().getSimpleName() + ", url: " + this.url;
