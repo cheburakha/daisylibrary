@@ -7,11 +7,11 @@ public final class CredsManager {
     private String namespace, address, username, password;
 
     /** Constructor */
-    public CredsManager(String name, String address, String username, String password) {
+    public CredsManager(String name, String address) {
         this.namespace = name;
         this.address = address;
-        this.username = username;
-        this.password = password;
+//        this.username = username;
+//        this.password = password;
     }
 
     public boolean isNonStandart() { return address.contains("av3715"); }
